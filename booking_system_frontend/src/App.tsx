@@ -3,6 +3,7 @@ import { UserProvider } from './hooks/useUser';
 import { Layout } from './components/layout/Layout';
 import { Home } from './pages/Home';
 import { Flights } from './pages/Flights';
+import { FlightDetail } from './pages/FlightDetail';
 import { MyBookings } from './pages/MyBookings';
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/flights" element={<Flights />} />
+            <Route path="/flights/:id" element={<FlightDetail />} />
             <Route path="/bookings" element={<MyBookings />} />
             <Route path="*" element={<Home />} />
           </Routes>

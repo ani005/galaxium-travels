@@ -3,6 +3,7 @@ import { Card, Button } from '../common';
 import { Plane, Clock, DollarSign, Users } from 'lucide-react';
 import { formatCurrency, formatDate, formatTime, calculateDuration } from '../../utils/formatters';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 interface FlightCardProps {
   flight: Flight;
@@ -10,8 +11,18 @@ interface FlightCardProps {
 }
 
 export const FlightCard = ({ flight, onBook }: FlightCardProps) => {
+  const navigate = useNavigate();
   const isLowSeats = flight.seats_available <= 2;
   const isSoldOut = flight.seats_available === 0;
+
+  const handleCardClick = () => {
+    navigate(`/flights/${flight.flight_id}`);
+  };
+
+  const handleBookClick = (e?: React.MouseEvent<HTMLButtonElement>) => {
+    e?.stopPropagation(); // Prevent card click when booking
+    onBook(flight);
+  };
 
   return (
     <motion.div
@@ -20,7 +31,10 @@ export const FlightCard = ({ flight, onBook }: FlightCardProps) => {
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3 }}
     >
-      <Card className="h-full flex flex-col">
+      <Card
+        className="h-full flex flex-col cursor-pointer"
+        onClick={handleCardClick}
+      >
         {/* Route Header */}
         <div className="flex items-center justify-between mb-4 pb-4 border-b border-white/10">
           <div className="flex items-center gap-3">
@@ -90,7 +104,7 @@ export const FlightCard = ({ flight, onBook }: FlightCardProps) => {
 
         {/* Book Button */}
         <Button
-          onClick={() => onBook(flight)}
+          onClick={handleBookClick}
           disabled={isSoldOut}
           className="w-full"
         >

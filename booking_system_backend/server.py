@@ -28,6 +28,20 @@ def list_flights() -> list[FlightOut]:
 
 
 @mcp.tool()
+def get_flight(flight_id: int) -> FlightOut:
+    """Get details of a specific flight by ID.
+    Returns flight details or raises an error if not found."""
+    db = SessionLocal()
+    try:
+        result = flight.get_flight_by_id(db, flight_id)
+        if isinstance(result, ErrorResponse):
+            raise Exception(result.details or result.error)
+        return result
+    finally:
+        db.close()
+
+
+@mcp.tool()
 def book_flight(user_id: int, name: str, flight_id: int) -> BookingOut:
     """Book a seat on a specific flight for a user.
     Requires user_id, name, and flight_id.
@@ -140,6 +154,12 @@ def health_check():
 def get_flights(db: Session = Depends(get_db)):
     """List all available flights with origin, destination, times, price, and seats available."""
     return flight.list_flights(db)
+
+
+@app.get("/flights/{flight_id}", response_model=Union[FlightOut, ErrorResponse], tags=["Flights"])
+def get_flight_endpoint(flight_id: int, db: Session = Depends(get_db)):
+    """Get details of a specific flight by ID."""
+    return flight.get_flight_by_id(db, flight_id)
 
 
 @app.post("/book", response_model=Union[BookingOut, ErrorResponse], tags=["Bookings"])

@@ -44,6 +44,16 @@ export const getFlights = async (): Promise<Flight[]> => {
   return response.data;
 };
 
+/**
+ * Get a specific flight by ID
+ */
+export const getFlight = async (
+  flightId: number
+): Promise<Flight | ErrorResponse> => {
+  const response = await api.get<Flight | ErrorResponse>(`/flights/${flightId}`);
+  return response.data;
+};
+
 // ==================== User Endpoints ====================
 
 /**
